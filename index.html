@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iPhone Pro Store — Super Premium</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ================== SUPER PREMIUM STYLES ================== */
+    :root{
+      --accent:#0071e3;
+      --accent-2:#00c2a8;
+      --muted:#666;
+      --card:#fff;
+      --bg:#f5f6f8;
+      --glass: rgba(255,255,255,0.7);
+    }
+
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',system-ui,Arial,sans-serif;background:linear-gradient(180deg,#fbfdff 0%,var(--bg) 60%);color:#071028}
+
+    .container{max-width:1180px;margin:0 auto;padding:28px}
+
+    /* HEADER */
+    .header{position:sticky;top:0;background:rgba(255,255,255,0.7);backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(8,15,30,0.06);z-index:40}
+    .header .container{display:flex;align-items:center;justify-content:space-between}
+    .logo{font-weight:800;font-size:20px;color:var(--accent)}
+    .nav{display:flex;gap:18px;align-items:center}
+    .nav a{color:#223; text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px}
+    .nav a:hover{background:var(--glass)}
+    .btn-nav{background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px}
+
+    /* HERO / PARALLAX */
+    .hero{display:flex;align-items:center;gap:40px;padding:64px 0}
+    .hero-left{flex:1}
+    .hero-right{flex:1;display:flex;justify-content:center;align-items:center}
+    .eyebrow{display:inline-block;padding:6px 12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border-radius:999px;font-weight:700;margin-bottom:14px}
+    h1{font-size:48px;margin:0 0 8px}
+    h2{font-size:22px;margin:0;color:var(--muted);font-weight:600}
+    p.lead{max-width:520px;color:#334155;margin-top:16px}
+    .cta-row{margin-top:22px;display:flex;gap:12px}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:12px 18px;border-radius:12px;border:none;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(0,113,227,0.18)}
+    .btn-ghost{background:white;padding:10px 16px;border-radius:12px;border:1px solid #e6eef9;font-weight:700;cursor:pointer}
+
+    .phone-wrap{position:relative;width:420px;height:420px;display:flex;align-items:center;justify-content:center}
+    .phone{width:320px;height:640px;border-radius:44px;background:linear-gradient(180deg,#0b1220,#071028);box-shadow:0 40px 120px rgba(7,16,40,0.45);transform-origin:center;transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+    .phone img{width:100%;height:100%;object-fit:cover;border-radius:44px;display:block}
+
+    /* PRODUCT GRID */
+    .shop-section{padding:56px 0}
+    .section-title{text-align:center;font-size:28px;margin-bottom:28px}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+    .product-card{background:var(--card);border-radius:18px;padding:20px;text-align:center;box-shadow:0 12px 40px rgba(12,20,40,0.06);transition:transform .25s ease, box-shadow .25s ease}
+    .product-card:hover{transform:translateY(-8px);box-shadow:0 22px 60px rgba(12,20,40,0.12)}
+    .product-img{width:220px;height:220px;object-fit:contain;margin:0 auto 12px}
+    .product-title{font-weight:700;font-size:18px}
+    .price{color:var(--accent);font-weight:800;margin:12px 0;font-size:18px}
+    .meta{color:var(--muted);font-size:14px;margin-bottom:12px}
+    .btn-buy{background:linear-gradient(90deg,#ff6b3d,#ff3d8a);color:white;border:none;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer}
+    .btn-wishlist{background:transparent;border:1px solid #eef2f7;padding:8px 10px;border-radius:10px;margin-left:8px}
+
+    /* CART SIDEBAR */
+    .cart-toggle{position:fixed;right:22px;bottom:22px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:14px;border-radius:999px;box-shadow:0 12px 36px rgba(0,113,227,0.18);cursor:pointer;z-index:60}
+    .cart-count{background:#fff;color:var(--accent);display:inline-block;padding:4px 8px;border-radius:999px;margin-left:8px;font-weight:700}
+
+    .cart-panel{position:fixed;right:0;top:0;height:100vh;width:420px;background:linear-gradient(180deg,#fff,#f7fbff);box-shadow:-20px 0 60px rgba(6,18,40,0.12);transform:translateX(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1);z-index:80;padding:28px}
+    .cart-panel.open{transform:translateX(0)}
+    .cart-panel h3{margin-top:0}
+    .cart-items{max-height:60vh;overflow:auto;margin-top:12px}
+    .cart-item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;border:1px solid #eef6ff;background:white;margin-bottom:12px}
+    .cart-thumb{width:68px;height:68px;object-fit:cover;border-radius:10px}
+    .cart-meta{flex:1}
+    .cart-meta strong{display:block}
+    .qty-row{display:flex;gap:8px;align-items:center}
+    .qty-btn{padding:6px 10px;border-radius:8px;border:1px solid #e6eef9;background:#fff;cursor:pointer}
+    .checkout-row{position:absolute;left:0;bottom:0;width:100%;padding:24px;border-top:1px solid #eef6ff;background:linear-gradient(180deg,transparent,#fff)}
+    .total{font-weight:800;font-size:18px}
+    .btn-checkout{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:12px 16px;border-radius:12px;border:none;width:100%;font-weight:800}
+
+    /* RESPONSIVE */
+    @media (max-width:900px){
+      .product-grid{grid-template-columns:repeat(2,1fr)}
+      .hero{flex-direction:column;gap:18px}
+      .hero-right{order:-1}
+      .phone{transform:scale(.85)}
+    }
+    @media (max-width:600px){
+      .product-grid{grid-template-columns:1fr}
+      .phone{display:none}
+      .hero-left h1{font-size:32px}
+    }
+
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">iPhone Pro Store</div>
+      <nav class="nav">
+        <a href="#fitur">Fitur</a>
+        <a href="#spesifikasi">Spesifikasi</a>
+        <a href="#beli" class="btn-nav">Beli Sekarang</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <span class="eyebrow">New • 2025</span>
+        <h1>iPhone Pro — Kelas Profesional</h1>
+        <h2>Performa ekstrem. Kamera generasi baru. Desain titanium.</h2>
+        <p class="lead">Didesain untuk mereka yang menuntut kualitas terbaik. Dapatkan pengalaman fotografi, produktivitas, dan hiburan tanpa kompromi.</p>
+        <div class="cta-row">
+          <button class="btn-primary" onclick="openCart()">Beli Sekarang</button>
+          <button class="btn-ghost" onclick="scrollToSection('#beli')">Lihat Produk</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="phone-wrap">
+          <div class="phone" id="phone">
+            <img src="img/phone-mock.png" alt="iPhone mock" draggable="false">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHOP / PRODUCTS -->
+  <section id="beli" class="shop-section">
+    <div class="container">
+      <h2 class="section-title">Pilih iPhone Pro Anda</h2>
+      <div class="product-grid" id="productGrid">
+        <!-- Product cards rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="fitur" class="features">
+    <div class="container">
+      <h2 class="section-title">Fitur Unggulan</h2>
+      <div class="product-grid">
+        <div class="features-card">
+          <img src="img/icon-camera.svg" class="feature-icon" alt="camera">
+          <h3>Kamera Pro Max</h3>
+          <p>Sensor raksasa, detail luar biasa di kondisi minim cahaya.</p>
+        </div>
+        <div class="features-card">
+          <img src="img/icon-chip.svg" class="feature-icon" alt="chip">
+          <h3>Chip A18 Pro</h3>
+          <p>Performa rendering dan AI paling cepat di smartphone.</p>
+        </div>
+        <div class="features-card">
+          <img src="img/icon-battery.svg" class="feature-icon" alt="battery">
+          <h3>Baterai Ultra</h3>
+          <p>Optimalisasi efisiensi, hingga 2 hari penggunaan normal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section id="spesifikasi" class="specs">
+    <div class="container">
+      <h2 class="section-title">Spesifikasi Lengkap</h2>
+      <ul class="spec-list">
+        <li>Layar Super Retina XDR 6.7 inci</li>
+        <li>Kamera 48MP + Telephoto Pro</li>
+        <li>Chipset A18 Pro</li>
+        <li>Material Titanium</li>
+        <li>USB-C Turbo</li>
+        <li>Face ID Generasi Baru</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-toggle" id="cartToggle" onclick="toggleCart()">Keranjang <span class="cart-count" id="cartCount">0</span></div>
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+    <h3>Keranjang Anda</h3>
+    <div class="cart-items" id="cartItems">
+      <!-- items injected by JS -->
+    </div>
+    <div class="checkout-row">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="muted">Total</div>
+        <div class="total" id="cartTotal">Rp 0</div>
+      </div>
+      <button class="btn-checkout" id="checkoutBtn">Checkout Sekarang</button>
+    </div>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">© 2025 iPhone Pro Store • Semua Hak Dilindungi</div>
+  </footer>
+
+  <script>
+    /* ============== DATA PRODUK ============== */
+    const PRODUCTS = [
+      { id: 1, title: 'iPhone Pro Blue Titanium', price: 24999000, img: 'img/iphone-blue.png' },
+      { id: 2, title: 'iPhone Pro Black Titanium', price: 25499000, img: 'img/iphone-black.png' },
+      { id: 3, title: 'iPhone Pro Gold Titanium', price: 26999000, img: 'img/iphone-gold.png' }
+    ];
+
+    /* ============== RENDER PRODUCTS ============== */
+    const productGrid = document.getElementById('productGrid');
+    function formatIDR(n){
+      return 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function renderProducts(){
+      productGrid.innerHTML = PRODUCTS.map(p => `
+        <div class="product-card">
+          <img src="${p.img}" class="product-img" alt="${p.title}">
+          <div class="product-title">${p.title}</div>
+          <div class="meta">128GB • Titanium</div>
+          <div class="price">${formatIDR(p.price)}</div>
+          <div>
+            <button class="btn-buy" onclick="addToCart(${p.id})">Beli Sekarang</button>
+            <button class="btn-wishlist" onclick="wishlist(${p.id})">Wishlist</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ============== CART LOGIC ============== */
+    let CART = [];
+    const cartCount = document.getElementById('cartCount');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const cartPanel = document.getElementById('cartPanel');
+    const cartToggleBtn = document.getElementById('cartToggle');
+
+    function saveCart(){
+      localStorage.setItem('mini_shop_cart', JSON.stringify(CART));
+      updateCartUI();
+    }
+    function loadCart(){
+      const raw = localStorage.getItem('mini_shop_cart');
+      if(raw) CART = JSON.parse(raw);
+      updateCartUI();
+    }
+
+    function addToCart(id){
+      const prod = PRODUCTS.find(p => p.id === id);
+      const existing = CART.find(c => c.id === id);
+      if(existing){ existing.qty += 1; }
+      else { CART.push({ id: prod.id, title: prod.title, price: prod.price, img: prod.img, qty: 1 }); }
+      saveCart();
+      openCart();
+      animateAddToCart();
+    }
+
+    function removeFromCart(id){
+      CART = CART.filter(c => c.id !== id);
+      saveCart();
+    }
+
+    function changeQty(id, delta){
+      const it = CART.find(c => c.id === id);
+      if(!it) return;
+      it.qty += delta;
+      if(it.qty < 1) removeFromCart(id);
+      saveCart();
+    }
+
+    function updateCartUI(){
+      cartCount.textContent = CART.reduce((s,i)=>s+i.qty,0);
+      cartItemsEl.innerHTML = CART.map(it => `
+        <div class="cart-item">
+          <img src="${it.img}" class="cart-thumb" alt="">
+          <div class="cart-meta">
+            <strong>${it.title}</strong>
+            <div class="meta">${formatIDR(it.price)} • ${it.qty} pcs</div>
+            <div class="qty-row">
+              <button class="qty-btn" onclick="changeQty(${it.id}, -1)">-</button>
+              <div style="min-width:30px;text-align:center">${it.qty}</div>
+              <button class="qty-btn" onclick="changeQty(${it.id}, 1)">+</button>
+              <button style="margin-left:8px;background:transparent;border:none;color:var(--muted);cursor:pointer" onclick="removeFromCart(${it.id})">Hapus</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const total = CART.reduce((s,i)=>s + (i.price * i.qty), 0);
+      cartTotalEl.textContent = formatIDR(total);
+    }
+
+    function toggleCart(){
+      cartPanel.classList.toggle('open');
+      cartPanel.setAttribute('aria-hidden', !cartPanel.classList.contains('open'));
+    }
+    function openCart(){
+      cartPanel.classList.add('open');
+      cartPanel.setAttribute('aria-hidden', 'false');
+    }
+
+    function wishlist(id){
+      alert('Ditambahkan ke wishlist (contoh).');
+    }
+
+    document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+      if(CART.length === 0){ alert('Keranjang kosong! Tambahkan produk terlebih dahulu.'); return; }
+      // demo checkout: simple confirmation
+      const total = CART.reduce((s,i)=>s + (i.price * i.qty), 0);
+      if(confirm('Total: ' + formatIDR(total) + '\nLanjut ke pembayaran?')){
+        // demo: clear cart
+        CART = [];
+        saveCart();
+        alert('Terima kasih! Pembelian berhasil (demo).');
+        toggleCart();
+      }
+    });
+
+    /* ============== NICE TOUCHES ============== */
+    // phone tilt on mouse move
+    const phone = document.getElementById('phone');
+    if(phone){
+      document.querySelector('.hero').addEventListener('mousemove', (e)=>{
+        const rect = phone.getBoundingClientRect();
+        const cx = rect.left + rect.width/2;
+        const cy = rect.top + rect.height/2;
+        const dx = (e.clientX - cx)/20;
+        const dy = (e.clientY - cy)/20;
+        phone.style.transform = `rotateY(${dx}deg) rotateX(${ -dy }deg) translateZ(0)`;
+      });
+      document.querySelector('.hero').addEventListener('mouseleave', ()=>{ phone.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
+    }
+
+    // subtle add-to-cart animation
+    function animateAddToCart(){
+      const el = document.createElement('div');
+      el.style.position='fixed';el.style.right='30px';el.style.bottom='30px';el.style.padding='10px 14px';el.style.borderRadius='12px';el.style.background='linear-gradient(90deg,#64e2ff,#7cffb2)';el.style.boxShadow='0 12px 36px rgba(0,115,180,0.12)';el.style.color='#003';el.style.fontWeight='700';el.textContent='Produk dimasukkan ke keranjang!';
+      document.body.appendChild(el);
+      setTimeout(()=>{ el.style.transition='transform .45s, opacity .45s'; el.style.transform='translateY(-40px)'; el.style.opacity='0'; },900);
+      setTimeout(()=> el.remove(),1400);
+    }
+
+    function scrollToSection(sel){ const t=document.querySelector(sel); if(t) t.scrollIntoView({behavior:'smooth'}); }
+
+    // init
+    renderProducts(); loadCart();
+
+  </script>
+<script>
+// Dark mode toggle
+document.addEventListener('DOMContentLoaded',()=>{
+  const toggle=document.createElement('button');
+  toggle.textContent='🌙 Dark Mode';
+  toggle.className='dark-toggle';
+  document.body.appendChild(toggle);
+  toggle.onclick=()=>{
+    document.body.classList.toggle('dark');
+  };
+});
+</script>
+</body>
+</html>
